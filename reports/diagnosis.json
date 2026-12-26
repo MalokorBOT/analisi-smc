@@ -1,0 +1,136 @@
+{
+  "news_filter": "NON_APPLICATO",
+  "variants": {
+    "A": "target fisso 2R",
+    "B": "box <= 3 ATR",
+    "D": "solo livelli HTF"
+  },
+  "results": {
+    "A": {
+      "IS": {
+        "base": {
+          "trade": 52,
+          "win_pct": 21.2,
+          "exp_r": -0.391,
+          "err_r": 0.171,
+          "pf": 0.48,
+          "max_dd_r": 20.9,
+          "tot_r": -20.3
+        },
+        "variante": {
+          "trade": 78,
+          "win_pct": 35.9,
+          "exp_r": -0.068,
+          "err_r": 0.147,
+          "pf": 0.89,
+          "max_dd_r": 17.2,
+          "tot_r": -5.3
+        }
+      },
+      "OOS": {
+        "base": {
+          "trade": 26,
+          "win_pct": 30.8,
+          "exp_r": 0.082,
+          "err_r": 0.341,
+          "pf": 1.12,
+          "max_dd_r": 10.0,
+          "tot_r": 2.1
+        },
+        "variante": {
+          "trade": 27,
+          "win_pct": 33.3,
+          "exp_r": -0.062,
+          "err_r": 0.265,
+          "pf": 0.91,
+          "max_dd_r": 8.0,
+          "tot_r": -1.7
+        }
+      }
+    },
+    "B": {
+      "IS": {
+        "base": {
+          "trade": 95,
+          "win_pct": 21.1,
+          "exp_r": -0.306,
+          "err_r": 0.147,
+          "pf": 0.63,
+          "max_dd_r": 29.1,
+          "tot_r": -29.1
+        },
+        "variante": {
+          "trade": 13,
+          "win_pct": 7.7,
+          "exp_r": -0.711,
+          "err_r": 0.314,
+          "pf": 0.25,
+          "max_dd_r": 9.2,
+          "tot_r": -9.2
+        }
+      },
+      "OOS": {
+        "base": {
+          "trade": 43,
+          "win_pct": 18.6,
+          "exp_r": -0.159,
+          "err_r": 0.297,
+          "pf": 0.81,
+          "max_dd_r": 28.0,
+          "tot_r": -6.8
+        },
+        "variante": {
+          "trade": 3,
+          "win_pct": 33.3,
+          "exp_r": 0.309,
+          "err_r": 1.346,
+          "pf": 1.45,
+          "max_dd_r": 1.1,
+          "tot_r": 0.9
+        }
+      }
+    },
+    "D": {
+      "IS": {
+        "base": {
+          "trade": 490,
+          "win_pct": 49.0,
+          "exp_r": -0.057,
+          "err_r": 0.046,
+          "pf": 0.89,
+          "max_dd_r": 39.9,
+          "tot_r": -28.1
+        },
+        "variante": {
+          "trade": 199,
+          "win_pct": 47.7,
+          "exp_r": -0.084,
+          "err_r": 0.072,
+          "pf": 0.85,
+          "max_dd_r": 23.4,
+          "tot_r": -16.7
+        }
+      },
+      "OOS": {
+        "base": {
+          "trade": 224,
+          "win_pct": 42.4,
+          "exp_r": -0.186,
+          "err_r": 0.066,
+          "pf": 0.69,
+          "max_dd_r": 44.7,
+          "tot_r": -41.6
+        },
+        "variante": {
+          "trade": 88,
+          "win_pct": 42.0,
+          "exp_r": -0.196,
+          "err_r": 0.107,
+          "pf": 0.67,
+          "max_dd_r": 21.7,
+          "tot_r": -17.3
+        }
+      }
+    }
+  }
+}

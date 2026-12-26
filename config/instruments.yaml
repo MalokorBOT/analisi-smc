@@ -1,0 +1,41 @@
+# Strumenti del backtest e del replay. Con MetaTrader 5 l'elenco viene dal terminale, con i suoi nomi
+# (connectors/live/mt5_catalog.py): da qui prende solo pause e costi di backtest, per gli strumenti che il
+# terminale chiama allo stesso modo o come dice mt5_symbol. Lo spread del live lo misura sulle candele.
+#
+# spread_typical: in unità di prezzo. Valori misurati il 26/12/2026 su un server demo di MetaQuotes
+#   (spread delle candele M5 da aprile a dicembre 2026): con un altro broker vanno rimisurati.
+#   Il controllo blocca quando lo spread supera spread_mult (default.yaml) volte questo valore.
+# spread_backtest: costo usato dai backtest quando lo storico non ha lo spread (Dukascopy). È un'ipotesi
+#   prudente, più alta dello spread del server demo: non va abbassata per far tornare i conti.
+# mt5_symbol: nome che lo stesso strumento ha nel terminale MT5, se diverso dal nostro.
+# quiet_hours_ny: [inizio, fine] in ora di New York, oppure un elenco di fasce. Pausa propria dello strumento: lì le candele possono
+#   mancare senza che i dati risultino incompleti, e un feed fermo vale "mercato chiuso". Misurato sui dati:
+#   Dukascopy ferma gli indici ogni giorno dalle 16:15 alle 17:00, il demo di MetaQuotes il venerdì dalle 16:00.
+EURUSD:
+  type: FX
+  currencies: [EUR, USD]
+  point: 0.00001
+  spread_typical: 0.00003
+  spread_backtest: 0.00008
+GBPUSD:
+  type: FX
+  currencies: [GBP, USD]
+  point: 0.00001
+  spread_typical: 0.00005
+  spread_backtest: 0.00012
+NAS100:
+  type: INDEX_CFD
+  currencies: [USD]
+  point: 0.01
+  spread_typical: 1.0
+  spread_backtest: 1.5
+  quiet_hours_ny: [16.0, 17.0]
+  mt5_symbol: USTEC          # sul demo di MetaQuotes: "US Tech 100 Index"
+US30:
+  type: INDEX_CFD
+  currencies: [USD]
+  point: 0.01
+  spread_typical: 1.5
+  spread_backtest: 2.5
+  quiet_hours_ny: [16.0, 17.0]
+  mt5_symbol: US30           # sul demo di MetaQuotes: "US Wall Street 30 Index"

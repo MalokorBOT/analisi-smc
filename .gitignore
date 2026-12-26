@@ -1,0 +1,19 @@
+# Dati di mercato: si riscaricano con tools/download_dukascopy.py, non vanno nel repository
+data/
+# Demo statica generata da tools/export_demo.py: vive in un repository pubblico separato
+demo_site/
+# Copie di lavoro della pagina pubblicata (server/publisher.py): vivono in un repository pubblico separato
+publish_site/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+.venv/
+
+# Impostazioni di chi installa (simboli del suo broker, sua pagina per il telefono): mai nel repository
+config/local.yaml
+# Ambiente Python creato da Installa.bat, pacchetti da consegnare, registro dell'installazione
+.venv/
+dist/
+installazione.log

@@ -1,0 +1,25 @@
+# Impostazioni di questo computer. Copia questo file in config/local.yaml e tieni solo ciò che ti serve:
+# quello che scrivi qui prevale sui file del progetto e non viene mai inviato su GitHub.
+
+# Gli strumenti si scelgono dalla pagina (pulsante "Strumenti…"): l'elenco, i nomi, lo spread normale e le
+# pause giornaliere vengono dal tuo MetaTrader 5. Qui si corregge solo ciò che non torna.
+# La chiave è il nome del simbolo nel tuo terminale.
+instruments:
+  US30:
+    spread_typical: 1.5            # spread normale in unità di prezzo, al posto di quello misurato
+    quiet_hours_ny: [16.0, 17.0]   # pausa giornaliera in ora di New York, al posto di quella misurata
+
+# Quanti strumenti analizzare insieme (ognuno costa circa un secondo a ogni candela).
+live:
+  max_followed: 12
+
+# Fuso orario del server del tuo broker: NY+7 (il più comune), UTC, oppure un nome come Europe/Athens.
+# "Controlla MetaTrader.bat" ti dice se va cambiato.
+feeds:
+  mt5_live:
+    source_tz: NY+7
+
+# Pagina pubblica per il telefono: la compila da solo "Configura pagina telefono.bat".
+publish:
+  enabled: true
+  repo: tuo-utente/analisi-smc-live

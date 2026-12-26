@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisi SMC</title>
+  <!-- Installabile sulla schermata Home del telefono -->
+  <meta name="theme-color" content="#0f1216">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Analisi SMC">
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- Libreria del grafico: TradingView Lightweight Charts, versione fissata -->
+  <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <header>
+    <div class="group" id="symbols" role="group" aria-label="Strumento"></div>
+    <button type="button" id="pick" hidden>Strumenti…</button>
+    <div class="group" id="tfs" role="group" aria-label="Timeframe"></div>
+    <div class="group" id="layers" role="group" aria-label="Livelli sul grafico"></div>
+    <div class="spacer"></div>
+    <div id="feed" class="pill" aria-live="polite">Connessione…</div>
+  </header>
+  <main>
+    <section id="chartwrap">
+      <div id="chart"></div>
+      <div id="legend"></div>
+      <div id="chartmsg" hidden></div>
+    </section>
+    <aside id="panel" aria-live="polite"></aside>
+  </main>
+  <dialog id="picker" aria-labelledby="picktitle">
+    <form method="dialog" class="pickhead">
+      <h2 id="picktitle">Strumenti di MetaTrader 5</h2>
+      <button type="submit">Chiudi</button>
+    </form>
+    <input id="pickfilter" type="search" placeholder="Cerca per nome o descrizione" aria-label="Cerca uno strumento" autocomplete="off">
+    <p id="pickinfo" class="note"></p>
+    <p id="pickmsg" class="note ko" aria-live="assertive"></p>
+    <div id="picklist"></div>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>

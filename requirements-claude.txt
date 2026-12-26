@@ -1,0 +1,3 @@
+# Facoltativo: solo per la spiegazione scritta da Claude (llm.enabled in config/local.yaml).
+#   .venv\Scripts\python.exe -m pip install -r requirements-claude.txt
+anthropic==2.25.0

@@ -1,0 +1,24 @@
+# Un feed = una fonte di candele. source_tz: fuso degli orari nel file.
+#   UTC      -> già in UTC
+#   NY+7     -> orario server MT5 tipico (New York + 7 ore, mezzanotte = 17:00 NY)
+#   altro    -> nome IANA, es. Europe/Rome
+dukascopy_csv:
+  connector: csv_dukascopy
+  instrument_type: CFD
+  price_type: BID
+  source_tz: UTC
+mt5_live:                    # terminale MetaTrader 5 aperto su questo computer (python -m server.app --source mt5)
+  connector: mt5_terminal
+  instrument_type: CFD
+  price_type: BID
+  source_tz: NY+7            # fuso del server del broker: se è diverso l'app si ferma con un errore chiaro
+replay:                      # i CSV in data\ riprodotti come se fossero live (python -m server.app --source replay)
+  connector: replay
+  instrument_type: CFD
+  price_type: BID
+  source_tz: UTC
+mt5_csv:
+  connector: csv_mt5_export
+  instrument_type: CFD
+  price_type: BID
+  source_tz: NY+7

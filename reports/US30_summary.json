@@ -1,0 +1,326 @@
+{
+  "symbol": "US30",
+  "feed": "csv_dukascopy:US30_5m.csv",
+  "period": {
+    "from": "2024-01-01T23:00:00Z",
+    "to": "2026-12-24T18:15:00Z",
+    "split_is_oos": "2026-02-01T10:04:30Z"
+  },
+  "candles_base": 204385,
+  "news_filter": "NON_APPLICATO",
+  "spread": "ipotesi 2.5",
+  "funnel": {
+    "A": {
+      "setup_innescati": 152,
+      "annullati": 42,
+      "confermati_ltf": 30,
+      "scartati_rr_o_stop": 5,
+      "scartati_filtri": {
+        "POSIZIONE_APERTA": 2,
+        "KILL_GAP_APERTURA": 2,
+        "DATI_DEGRADATI": 1
+      },
+      "trade_eseguiti": 20
+    },
+    "B": {
+      "setup_innescati": 724,
+      "annullati": 372,
+      "confermati_ltf": 126,
+      "scartati_rr_o_stop": 101,
+      "scartati_filtri": {
+        "POSIZIONE_APERTA": 5,
+        "DATI_DEGRADATI": 1
+      },
+      "trade_eseguiti": 19
+    },
+    "D": {
+      "setup_innescati": 495,
+      "annullati": 104,
+      "confermati_ltf": 245,
+      "scartati_rr_o_stop": 30,
+      "scartati_filtri": {
+        "DATI_DEGRADATI": 13,
+        "POSIZIONE_APERTA": 10,
+        "KILL_GAP_APERTURA": 1
+      },
+      "trade_eseguiti": 191
+    }
+  },
+  "strategies": {
+    "A": {
+      "all": {
+        "trades": 20,
+        "win_rate_pct": 20.0,
+        "expectancy_r": -0.146,
+        "total_r": -2.92,
+        "profit_factor": 0.81,
+        "avg_win_r": 3.08,
+        "avg_loss_r": -0.95,
+        "max_drawdown_r": 8.98,
+        "breakeven_win_rate_pct": 23.6
+      },
+      "in_sample": {
+        "trades": 10,
+        "win_rate_pct": 20.0,
+        "expectancy_r": -0.014,
+        "total_r": -0.14,
+        "profit_factor": 0.98,
+        "avg_win_r": 3.54,
+        "avg_loss_r": -0.9,
+        "max_drawdown_r": 5.0
+      },
+      "out_of_sample": {
+        "trades": 10,
+        "win_rate_pct": 20.0,
+        "expectancy_r": -0.277,
+        "total_r": -2.77,
+        "profit_factor": 0.65,
+        "avg_win_r": 2.62,
+        "avg_loss_r": -1.0,
+        "max_drawdown_r": 6.01
+      },
+      "by_session": {
+        "ASIA": {
+          "trades": 4,
+          "win_rate_pct": 0.0,
+          "expectancy_r": -1.004,
+          "total_r": -4.02,
+          "profit_factor": 0.0,
+          "avg_win_r": null,
+          "avg_loss_r": -1.0,
+          "max_drawdown_r": 4.02
+        },
+        "LONDON": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "expectancy_r": -0.242,
+          "total_r": -0.97,
+          "profit_factor": 0.68,
+          "avg_win_r": 2.03,
+          "avg_loss_r": -1.0,
+          "max_drawdown_r": 2.0
+        },
+        "NEW_YORK": {
+          "trades": 12,
+          "win_rate_pct": 25.0,
+          "expectancy_r": 0.172,
+          "total_r": 2.07,
+          "profit_factor": 1.25,
+          "avg_win_r": 3.43,
+          "avg_loss_r": -0.91,
+          "max_drawdown_r": 6.01
+        }
+      },
+      "by_direction": {
+        "LONG": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "expectancy_r": 0.526,
+          "total_r": 2.63,
+          "profit_factor": 1.87,
+          "avg_win_r": 2.83,
+          "avg_loss_r": -1.01,
+          "max_drawdown_r": 2.01
+        },
+        "SHORT": {
+          "trades": 15,
+          "win_rate_pct": 13.3,
+          "expectancy_r": -0.37,
+          "total_r": -5.54,
+          "profit_factor": 0.55,
+          "avg_win_r": 3.33,
+          "avg_loss_r": -0.94,
+          "max_drawdown_r": 9.0
+        }
+      },
+      "outcomes": {
+        "SL": 15,
+        "TP": 3,
+        "TIMEOUT": 2
+      }
+    },
+    "B": {
+      "all": {
+        "trades": 19,
+        "win_rate_pct": 26.3,
+        "expectancy_r": -0.068,
+        "total_r": -1.28,
+        "profit_factor": 0.91,
+        "avg_win_r": 2.57,
+        "avg_loss_r": -1.01,
+        "max_drawdown_r": 6.01,
+        "breakeven_win_rate_pct": 28.2
+      },
+      "in_sample": {
+        "trades": 12,
+        "win_rate_pct": 33.3,
+        "expectancy_r": 0.15,
+        "total_r": 1.79,
+        "profit_factor": 1.22,
+        "avg_win_r": 2.48,
+        "avg_loss_r": -1.02,
+        "max_drawdown_r": 3.03
+      },
+      "out_of_sample": {
+        "trades": 7,
+        "win_rate_pct": 14.3,
+        "expectancy_r": -0.44,
+        "total_r": -3.08,
+        "profit_factor": 0.49,
+        "avg_win_r": 2.93,
+        "avg_loss_r": -1.0,
+        "max_drawdown_r": 6.01
+      },
+      "by_session": {
+        "ASIA": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "expectancy_r": 3.541,
+          "total_r": 3.54,
+          "profit_factor": null,
+          "avg_win_r": 3.54,
+          "avg_loss_r": null,
+          "max_drawdown_r": 0.0
+        },
+        "LONDON": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "expectancy_r": 0.95,
+          "total_r": 1.9,
+          "profit_factor": 2.85,
+          "avg_win_r": 2.93,
+          "avg_loss_r": -1.03,
+          "max_drawdown_r": 1.03
+        },
+        "NEW_YORK": {
+          "trades": 16,
+          "win_rate_pct": 18.8,
+          "expectancy_r": -0.42,
+          "total_r": -6.73,
+          "profit_factor": 0.49,
+          "avg_win_r": 2.13,
+          "avg_loss_r": -1.01,
+          "max_drawdown_r": 7.84
+        }
+      },
+      "by_direction": {
+        "LONG": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "expectancy_r": -0.031,
+          "total_r": -0.22,
+          "profit_factor": 0.96,
+          "avg_win_r": 2.47,
+          "avg_loss_r": -1.03,
+          "max_drawdown_r": 3.09
+        },
+        "SHORT": {
+          "trades": 12,
+          "win_rate_pct": 25.0,
+          "expectancy_r": -0.089,
+          "total_r": -1.07,
+          "profit_factor": 0.88,
+          "avg_win_r": 2.64,
+          "avg_loss_r": -1.0,
+          "max_drawdown_r": 5.0
+        }
+      },
+      "outcomes": {
+        "SL": 14,
+        "TP": 5
+      }
+    },
+    "D": {
+      "all": {
+        "trades": 191,
+        "win_rate_pct": 47.6,
+        "expectancy_r": -0.074,
+        "total_r": -14.14,
+        "profit_factor": 0.86,
+        "avg_win_r": 0.98,
+        "avg_loss_r": -1.03,
+        "max_drawdown_r": 23.41,
+        "breakeven_win_rate_pct": 51.2
+      },
+      "in_sample": {
+        "trades": 124,
+        "win_rate_pct": 51.6,
+        "expectancy_r": -0.001,
+        "total_r": -0.15,
+        "profit_factor": 1.0,
+        "avg_win_r": 0.98,
+        "avg_loss_r": -1.05,
+        "max_drawdown_r": 13.9
+      },
+      "out_of_sample": {
+        "trades": 67,
+        "win_rate_pct": 40.3,
+        "expectancy_r": -0.209,
+        "total_r": -13.99,
+        "profit_factor": 0.66,
+        "avg_win_r": 0.99,
+        "avg_loss_r": -1.01,
+        "max_drawdown_r": 17.55
+      },
+      "by_session": {
+        "ASIA": {
+          "trades": 22,
+          "win_rate_pct": 50.0,
+          "expectancy_r": -0.023,
+          "total_r": -0.5,
+          "profit_factor": 0.96,
+          "avg_win_r": 0.98,
+          "avg_loss_r": -1.03,
+          "max_drawdown_r": 5.07
+        },
+        "LONDON": {
+          "trades": 56,
+          "win_rate_pct": 60.7,
+          "expectancy_r": 0.19,
+          "total_r": 10.65,
+          "profit_factor": 1.48,
+          "avg_win_r": 0.97,
+          "avg_loss_r": -1.02,
+          "max_drawdown_r": 6.09
+        },
+        "NEW_YORK": {
+          "trades": 113,
+          "win_rate_pct": 40.7,
+          "expectancy_r": -0.215,
+          "total_r": -24.3,
+          "profit_factor": 0.65,
+          "avg_win_r": 0.99,
+          "avg_loss_r": -1.04,
+          "max_drawdown_r": 27.3
+        }
+      },
+      "by_direction": {
+        "LONG": {
+          "trades": 103,
+          "win_rate_pct": 47.6,
+          "expectancy_r": -0.084,
+          "total_r": -8.65,
+          "profit_factor": 0.85,
+          "avg_win_r": 0.96,
+          "avg_loss_r": -1.03,
+          "max_drawdown_r": 12.69
+        },
+        "SHORT": {
+          "trades": 88,
+          "win_rate_pct": 47.7,
+          "expectancy_r": -0.062,
+          "total_r": -5.49,
+          "profit_factor": 0.88,
+          "avg_win_r": 1.0,
+          "avg_loss_r": -1.03,
+          "max_drawdown_r": 12.49
+        }
+      },
+      "outcomes": {
+        "SL": 97,
+        "TP": 91,
+        "SL_GAP": 3
+      }
+    }
+  }
+}

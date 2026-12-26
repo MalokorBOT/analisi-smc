@@ -1,0 +1,8 @@
+# Versioni con cui l'app è stata provata (Python 3.12). Le installa Installa.bat nell'ambiente del progetto.
+pandas==3.1.1
+numpy==2.4.3
+pyarrow==26.0.1
+PyYAML==6.0.5
+tzdata==2026.6
+# Fonte live: terminale MetaTrader 5 (solo Windows)
+MetaTrader5==5.0.6231; sys_platform == "win32"

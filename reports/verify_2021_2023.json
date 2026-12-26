@@ -1,0 +1,52 @@
+{
+  "data_dir": "data/2021_2023",
+  "news_filter": "NON_APPLICATO",
+  "variants": {
+    "A": "target fisso 2R",
+    "D": "solo Asia e PDH/PDL"
+  },
+  "results": {
+    "A": {
+      "base": {
+        "trade": 73,
+        "win_pct": 35.6,
+        "exp_r": 0.119,
+        "err_r": 0.205,
+        "pf": 1.19,
+        "max_dd_r": 8.7,
+        "tot_r": 8.7
+      },
+      "variante": {
+        "trade": 96,
+        "win_pct": 34.4,
+        "exp_r": -0.095,
+        "err_r": 0.133,
+        "pf": 0.85,
+        "max_dd_r": 17.7,
+        "tot_r": -9.1
+      },
+      "esito": "RESPINTA"
+    },
+    "D": {
+      "base": {
+        "trade": 731,
+        "win_pct": 47.3,
+        "exp_r": -0.089,
+        "err_r": 0.037,
+        "pf": 0.84,
+        "max_dd_r": 72.0,
+        "tot_r": -65.0
+      },
+      "variante": {
+        "trade": 288,
+        "win_pct": 47.2,
+        "exp_r": -0.089,
+        "err_r": 0.059,
+        "pf": 0.84,
+        "max_dd_r": 33.7,
+        "tot_r": -25.6
+      },
+      "esito": "RESPINTA"
+    }
+  }
+}

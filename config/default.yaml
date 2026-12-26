@@ -1,0 +1,162 @@
+# Parametri del motore. Le soglie "*_atr" sono multipli di ATR del timeframe indicato.
+base_tf: 5m
+timeframes: [5m, 15m, 30m, 1H, 4H, 1D]
+atr_period: 14
+
+swings:
+  k: {default: 3}            # candele per lato del frattale; override per TF, es. {default: 3, 5m: 2}
+  min_dist_atr: 0.5          # distanza minima dallo swing opposto precedente
+
+structure:
+  displacement_atr: 1.5      # candela di rottura con range >= 1.5 ATR => MSS
+
+dealing_range:
+  tf: 4H
+  discount_max: 0.45
+  premium_min: 0.55
+  min_width_atr: 2.0
+
+fvg:
+  min_size_atr: 0.25
+  exclude_across_gap: true
+
+order_block:
+  tfs: [1H, 4H]
+  min_impulse_atr: 1.5
+  max_lookback: 3
+  zone: full                 # full = [low, high] | body = [low, open] (bullish)
+
+liquidity:
+  eq_tfs: [15m, 1H, 4H]
+  eq_tol_atr: 0.1
+  eq_min_separation: 3
+  eq_max_lookback: 100
+  break_tf: 15m              # TF la cui chiusura oltre il livello lo rende ROTTA
+  session_level_ttl_hours: 24
+
+doji:
+  tfs: [15m, 1H]
+  body_ratio_max: 0.10
+  min_range_atr: 0.5
+  long_shadow_ratio: 0.65
+  cluster_window: 5
+  cluster_max: 3
+  level_tol_atr: 0.1
+
+# Ore in orario di New York: [inizio, fine)
+sessions:
+  ASIA: [18, 3]
+  LONDON: [3, 8]
+  NEW_YORK: [8, 17]
+  overlap: [8, 12]
+
+news:
+  impact: [HIGH]
+  block_before_min: 30
+  block_after_min: 30
+  max_age_min: 240
+  lookahead_hours: 2
+  refresh_min: 30            # ogni quanto si riscarica il calendario (il sito limita le richieste)
+  retry_after_error_min: 10  # attesa dopo uno scarico fallito
+  sources:                   # in ordine: vale la prima fonte con un calendario non scaduto
+    - name: forexfactory
+      connector: forexfactory_json
+      url: https://nfs.faireconomy.media/ff_calendar_thisweek.json
+      covers: [USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF, CNY]
+    - name: manuale          # riserva: CSV compilato a mano (datetime_utc,currency,impact,title), usato solo se esiste
+      connector: csv
+      path: data/calendar/manuale.csv
+
+kill_switch:
+  spread_mult: 3.0
+  gap_atr: 1.0
+  gap_atr_tf: 15m
+  gap_block_candles: 12
+  max_missing_bars_day: 12
+
+quality:
+  drop_flat_zero_volume: true
+
+strategies:
+  A:
+    enabled: true
+    poi_tfs: [1H, 4H]
+    ltf_tfs: [5m, 15m]
+    confirm_window: 24       # candele LTF dal tocco del POI
+    min_rr: 2.0
+    stop_buffer_atr: 0.1
+    require_confluence: true
+    target_mode: liquidity   # liquidity = liquidità opposta con almeno min_rr | fixed = fixed_rr * rischio
+    fixed_rr: 2.0
+  B:
+    enabled: true
+    box_tf: 1H
+    box_len: 20
+    box_max_width_atr: 4.0
+    sweep_tf: 15m
+    sweep_min_atr: 0.1
+    reentry_candles: 3
+    ltf_tfs: [5m, 15m]
+    confirm_window: 24
+    min_rr: 2.0
+    stop_buffer_atr: 0.1
+  D:
+    enabled: true
+    doji_tfs: [15m, 1H]
+    confirm_window: 6        # candele 5m dopo la chiusura della doji
+    rr: 1.0
+    stop_buffer_atr: 0.1
+    max_stop_atr: 3.0        # stop massimo in ATR del TF della doji
+    allowed_levels: null     # null = tutti; altrimenti lista, es. [PDH, PDL, "EQH:1H", "EQL:1H", OB]
+
+live:
+  lookback_bars: 40000       # candele base tenute in analisi (circa 6 mesi a 5m)
+  daily_history_bars: 1500   # candele giornaliere native chieste alla fonte per la struttura del 1D (circa 6 anni)
+  poll_seconds: 10           # ogni quanto si interroga la fonte
+  stale_after_candles: 3     # feed fermo da più di N candele a mercato aperto -> FEED_FERMO
+  host: 127.0.0.1            # solo questo computer
+  port: 8765
+  keep_awake: true           # solo mt5: niente sospensione automatica del PC mentre il servizio gira
+  max_followed: 12           # solo mt5: quanti strumenti si analizzano insieme (ognuno costa circa 1 s a candela)
+  followed_file: data/seguiti.json   # dove si ricorda la scelta fatta dalla pagina
+
+# Solo mt5: quali simboli del terminale entrano nell'elenco e in che classe. Ogni broker raggruppa i simboli
+# a modo suo: qui ci sono le parole cercate (in minuscolo) nel percorso del simbolo, es. "Forex\Majors\EURUSD".
+# Vince "exclude", poi COMMODITY, INDEX_CFD, FX. Un simbolo senza gruppo riconosciuto entra come cambio solo
+# se è fatto di due valute vere. Per forzarne uno: instruments.<nome>.type in config/local.yaml.
+catalog:
+  groups:
+    exclude: [crypto, cripto, stock, share, azion, equit, etf, bond, obblig, warrant, option, opzion]
+    COMMODITY: [metal, commodit, materie, energ, oil, petrol, gas, agri, soft]
+    INDEX_CFD: [index, indic, indiz]
+    FX: [forex, fx, currenc, valut, major, minor, exotic]
+
+backtest:
+  is_fraction: 0.7          # primo 70% in-sample, ultimo 30% out-of-sample
+  max_hold_candles: 1440     # 5 giorni di candele 5m
+  one_trade_per_strategy: true
+
+ui:
+  timezone: Europe/Rome      # fuso degli orari scritti nella sintesi
+
+llm:                         # spiegazione facoltativa scritta da Claude; il verdetto resta del codice
+  enabled: false             # spenta per scelta (26/12/2026): servono crediti API nella Claude Console. true per riaccenderla
+  model: claude-opus-5-6
+  effort: low                # low | medium | high: profondità di ragionamento (e costo)
+  max_tokens: 16000          # tetto, non consumo: comprende il ragionamento interno
+  timeout_s: 90
+
+publish:                     # pagina PUBBLICA su GitHub per leggere l'analisi dal telefono (solo con --source mt5)
+  enabled: false             # spenta finché chi installa non la collega al proprio account: "Configura pagina telefono.bat"
+  repo: ""                   # utente/repository pubblico su GitHub; va in config/local.yaml, non qui
+  github_user: ""            # account che invia, se sul PC ce n'è più d'uno (l'accesso lo dà GitHub CLI). Vuoto: quello di git
+  page_url: ""               # vuoto: https://<utente>.github.io/<repository>/
+  page_branch: main          # la pagina: inviata solo quando cambia
+  data_branch: data          # i dati: un solo commit, sovrascritto a ogni invio
+  dir: publish_site          # copie di lavoro locali, fuori dal repository del progetto
+  check_s: 5                 # ogni quanto si guarda se è arrivata una candela
+  heartbeat_s: 300           # invio anche senza novità: la pagina distingue "niente di nuovo" da "PC spento"
+  stale_after_s: 900         # oltre questa età la pagina blocca il verdetto (PUBBLICAZIONE_FERMA)
+  retry_s: 60                # attesa prima di riprovare un invio fallito
+  page_poll_s: 120           # ogni quanto la pagina chiede a GitHub se c'è un invio nuovo (limite: 60 richieste l'ora per rete)
+  candles: {5m: 300, 15m: 300, 30m: 300, 1H: 300, 4H: 250, 1D: 200}    # candele inviate per timeframe

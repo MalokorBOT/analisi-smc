@@ -1,0 +1,2 @@
+# I file di avvio di Windows restano con i loro ritorni a capo, comunque vengano scaricati
+*.bat -text
